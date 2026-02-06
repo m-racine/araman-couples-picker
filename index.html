@@ -108,7 +108,7 @@ button.disabled:hover {
 
 .item-list li {
     margin:0;
-    display:inline-block;
+    display:inline-flex;
     height:150px;
     width:150px;
     line-height:100px;
@@ -123,9 +123,9 @@ button.disabled:hover {
 }
 
 .item-list li img {
-    vertical-align:middle;
     max-height:100%;
     max-width:100%;
+    align-self:center;
 }
 
 .item-list li span {
@@ -277,9 +277,9 @@ button.disabled:hover {
 </style>
 </head>
 <body>
-<h1>Aramám Couples Favorite Picker</h1>
+<h1>Aramán Couples Favorite Picker</h1>
 
-<p>Derived from<a href="https://github.com/antialiasis/favorite-picker"> antialiasis/favortie-picker.</a> Graphics extracted from the assets in the game, assisted by <a href="https://assetripper.github.io/AssetRipper/index.html"> AssetRipper</a>.</p>
+<p>Derived from<a href="https://github.com/antialiasis/favorite-picker"> antialiasis/favortie-picker.</a> Graphics were put together by icenineporcupine, with my thanks.</p>
     
 <div id="container">
 
@@ -408,13 +408,6 @@ var items = [
   {id: 'wicander_thaisha', name: 'Wicander/Thaisha', image: 'graphics/wicander_thaisha.png', shortcode:"ws"},
   {id: 'wicander_tyranny', name: 'Wicander/Tyranny', image: 'graphics/wicander_tyranny.png', shortcode:"wy"},
   {id: 'wicander_vaelus', name: 'Wicander/Vaelus', image: 'graphics/wicander_vaelus.png', shortcode:"wv"}
-
-
-   // teor = t
-   // thaisha = s
-   // thimble = e
-   // tyranny = y
-
 ];
 
 var myPicker = new picker.Picker({
@@ -439,7 +432,6 @@ var myPicker = new picker.Picker({
     },
 
     getFilteredItems: function(settings) {
-        console.log(settings);
         var used = {};
         var filteredList = [];
         for (var i = 0; i < items.length; i++) {
@@ -470,11 +462,11 @@ var pickerUI = new PickerUI(myPicker, {
         sharedList: "#shared-list",
         sharedListContinue: "#shared-list-continue",
         sharedListSkip: ".shared-list-skip",
-        settings: {
-          grouping: '.grouping',
-          contentset: '.contentset',
-          multi: '.multi'
-       }
+    //     settings: {
+    //       grouping: '.grouping',
+    //       contentset: '.contentset',
+    //       multi: '.multi'
+    //    }
     }
 
 });
